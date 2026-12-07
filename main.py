@@ -30,11 +30,17 @@ PITCH = (
 )
 
 
+def write_entry(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main() -> None:
+    assert 1 <= len(PITCH) <= 800, "pitch must be 1-800 characters"
+    assert PITCH.count("\n") == 3, "pitch must be exactly 4 lines"
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(PITCH)
+    write_entry(os.path.join(output_dir, "entry.txt"), PITCH)
 
 
 if __name__ == "__main__":
